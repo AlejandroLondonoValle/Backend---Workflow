@@ -1,5 +1,3 @@
----
-
 # 🚀 Gestor de Tareas - Backend
 
 Backend REST para el proyecto académico **Gestor de Tareas**.

@@ -5,6 +5,7 @@ import swaggerUi from "swagger-ui-express";
 import config from "./config.js";
 import taskRoutes from "./routes/task.routes.js";
 import categoryRoutes from "./routes/category.routes.js";
+import cors from "cors";
 
 const swaggerOptions = {
   definition: {
@@ -19,6 +20,10 @@ const swaggerOptions = {
       {
         url: `http://localhost:${config.port}`,
         description: "Servidor local"
+      },
+      {
+        url: "https://backend-workflow-one.vercel.app",
+        description: "Servidor producción"
       }
     ]
   },
@@ -30,6 +35,23 @@ const swaggerSpec = swaggerJsdoc(swaggerOptions);
 const app = express();
 
 app.set("port", config.port);
+
+
+const allowedOrigins = [
+  "http://localhost:5173",
+  "https://frontedworkflow.netlify.app"
+];
+
+app.use(cors({
+  origin: function (origin, callback) {
+    if (!origin || allowedOrigins.includes(origin)) {
+      callback(null, true);
+    } else {
+      callback(new Error("No permitido por CORS"));
+    }
+  },
+  credentials: true
+}));
 
 app.use(morgan("dev"));
 app.use(express.json());
